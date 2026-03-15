@@ -1,0 +1,2 @@
+#修改对应的jar包地址
+mvn install:install-file -Dfile=G:\工作\供电局\grid-platform\lib\service-api-sdk-20231211-RELEASE.jar -DgroupId=com.quadtalent.business.service -DartifactId=service-api-sdk -Dversion=20231211-RELEASE -Dpackaging=jar

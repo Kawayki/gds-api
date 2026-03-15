@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration>
+<configuration>
+	<!--<include resource="org/springframework/boot/logging/logback/defaults.xml"/>-->
+	<!--<include resource="org/springframework/boot/logging/logback/console-appender.xml"/>-->
+	<!--应用名称-->
+	<property name="APP_NAME" value="csg_grid"/>
+	<contextName>${APP_NAME}</contextName>
+	<!--日志文件保存路径，勿在LobBack的配置中使用相对路径-->
+	<springProperty scope="context" name="FILE_NAME" source="logging.file.name" defaultValue="${APP_NAME}"/>
+	<springProperty scope="context" name="FILE_PATH" source="logging.file.path" defaultValue="logs"/>
+	<property name="LOG_FILE_PATH_NAME" value="${FILE_PATH}/${FILE_NAME}"/>
+
+	<!-- 读取application.properties中配置的日志文件路径，没有这一步的话取不到logback.home的值 -->
+	<!--格式化输出：%d表示日期，%thread表示线程名称，%5-level：级别从左显示5个字符宽度，%msg：日志消息，%n：换行符-->
+	<property name="LOG_PATTERN_DEF" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{56}.%method: %L - %msg%n"/>
+	<springProperty scope="context" name="LOG_PATTERN" source="logback.pattern" defaultValue="${LOG_PATTERN_DEF}"/>
+
+
+	<!--控制台输出-->
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<pattern>${LOG_PATTERN}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 文件ERROR日志记录器，日期滚动记录 -->
+	<appender name="FILE_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--按日志级别输出到不同的文件，ERROR级别，记录ERROR及以上的日志(包括ERROR)-->
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>ERROR</level>
+		</filter>
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<pattern>${LOG_PATTERN}</pattern>
+		</encoder>
+		<!-- 追加方式记录日志 -->
+		<append>true</append>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!--日志文件输出的文件名-->
+			<fileNamePattern>${LOG_FILE_PATH_NAME}_error-%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!--日志文件保留天数-->
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<!--日志文件最大的大小-->
+		<!--<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+			<MaxFileSize>${LOG_FILE_MAX_SIZE}</MaxFileSize>
+		</triggeringPolicy>-->
+	</appender>
+	<!-- 文件INFO日志记录器，日期滚动记录 -->
+	<appender name="FILE_INFO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--按日志级别输出到不同的文件，INFO级别，记录INFO及以上的日志(包括INFO、WARNING、ERROR)-->
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>INFO</level>
+		</filter>
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<pattern>${LOG_PATTERN}</pattern>
+		</encoder>
+		<!-- 追加方式记录日志 -->
+		<append>true</append>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!--日志文件输出的文件名-->
+			<fileNamePattern>${LOG_FILE_PATH_NAME}_info-%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!--日志文件保留天数-->
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<!--日志文件最大的大小-->
+		<!--<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+			<MaxFileSize>${LOG_FILE_MAX_SIZE}</MaxFileSize>
+		</triggeringPolicy>-->
+	</appender>
+	<!-- 文件DEBUG日志记录器，日期滚动记录 -->
+	<appender name="FILE_DEBUG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--按日志级别输出到不同的文件，DEBUG级别，记录INFO及以上的日志(包括DEBUG、INFO、WARNING、ERROR)-->
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>DEBUG</level>
+		</filter>
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<pattern>${LOG_PATTERN}</pattern>
+		</encoder>
+		<!-- 追加方式记录日志 -->
+		<append>true</append>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!--日志文件输出的文件名-->
+			<fileNamePattern>${LOG_FILE_PATH_NAME}_debug-%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!--日志文件保留天数-->
+			<maxHistory>30</maxHistory>
+		</rollingPolicy>
+		<!--日志文件最大的大小-->
+		<!--<triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+			<MaxFileSize>${LOG_FILE_MAX_SIZE}</MaxFileSize>
+		</triggeringPolicy>-->
+	</appender>
+
+	<!-- 生产环境下，将INFO级别配置为适合的级别，以免日志文件太多或影响程序性能 -->
+	<root>
+		<appender-ref ref="STDOUT"/>
+		<appender-ref ref="FILE_ERROR"/>
+		<appender-ref ref="FILE_INFO"/>
+		<appender-ref ref="FILE_DEBUG"/>
+	</root>
+</configuration>
