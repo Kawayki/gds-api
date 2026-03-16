@@ -55,7 +55,6 @@ public class CodeAutoGenerator {
 				.globalConfig(builder -> builder
 						.outputDir(projectPath + "/src/main/java")
 						.author("zzz")
-						.enableSwagger() // 开启 swagger 模式
 						.dateType(DateType.ONLY_DATE)
 						.commentDate("yyyy-MM-dd"))
 				.packageConfig((scanner, builder) -> {
