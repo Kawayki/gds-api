@@ -29,7 +29,7 @@ public class CodeAutoGenerator {
 	private static final DataSourceConfig.Builder DATA_SOURCE_CONFIG = new DataSourceConfig
 			.Builder("jdbc:dm://42.194.251.28:5236", "CSG", "Csg@123456");
 	static {
-		DATA_SOURCE_CONFIG.schema("CSG_GRID");
+		DATA_SOURCE_CONFIG.schema("CSG_GDS");
 	}
 
 
