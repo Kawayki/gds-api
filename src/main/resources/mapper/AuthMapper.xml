@@ -3,8 +3,8 @@
 <mapper namespace="com.csg.system.mapper.AuthMap">
 
     <select id="getByRoleIds" resultType="com.csg.system.entity.Auth">
-        SELECT * FROM CSG_GRID.T_SYS_AUTH where STATUS = 1 and (
-            ID IN (SELECT PID FROM CSG_GRID.T_SYS_ROLE_GROUP WHERE RID IN
+        SELECT * FROM T_SYS_AUTH where STATUS = 1 and (
+            ID IN (SELECT PID FROM T_SYS_ROLE_GROUP WHERE RID IN
             <foreach item="roleId" collection="roleIds" separator="," open="(" close=")">
                 #{roleId}
             </foreach>
@@ -12,8 +12,8 @@
     </select>
 
     <select id="getMenuByRoleIds" resultType="com.csg.system.entity.Auth">
-        SELECT * FROM CSG_GRID.T_SYS_AUTH where STATUS = 1 and (TYPE = 1 or TYPE = 3) and
-        ID IN (SELECT PID from CSG_GRID.T_SYS_ROLE_GROUP where RID in
+        SELECT * FROM T_SYS_AUTH where STATUS = 1 and (TYPE = 1 or TYPE = 3) and
+        ID IN (SELECT PID from T_SYS_ROLE_GROUP where RID in
         <foreach item="roleId" collection="roleIds" separator="," open="(" close=")">
             #{roleId}
         </foreach>
@@ -21,8 +21,8 @@
     </select>
 
     <select id="getApiByRoleIds" resultType="com.csg.system.entity.Auth">
-        SELECT * FROM CSG_GRID.T_SYS_AUTH WHERE STATUS = 1 and (TYPE = 2 or TYPE = 3) AND (
-        ID IN (SELECT PID FROM CSG_GRID.T_SYS_ROLE_GROUP WHERE RID in
+        SELECT * FROM T_SYS_AUTH WHERE STATUS = 1 and (TYPE = 2 or TYPE = 3) AND (
+        ID IN (SELECT PID FROM T_SYS_ROLE_GROUP WHERE RID in
         <foreach item="roleId" collection="roleIds" separator="," open="(" close=")">
             #{roleId}
         </foreach>

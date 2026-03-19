@@ -14,8 +14,8 @@ public interface AuthRoleMap extends IBaseMapper<AuthRole>{
 
 
     @Select("SELECT DISTINCT A.* " +
-            "  FROM CSG_GRID.T_AUTH_ROLE A  " +
-            "  JOIN CSG_GRID.T_AUTH_USER_ROLE B  " +
+            "  FROM CSG_GDS.T_AUTH_ROLE A  " +
+            "  JOIN CSG_GDS.T_AUTH_USER_ROLE B  " +
             "    ON A.CODE = B.AR_CODE " +
             " WHERE B.USER_ID = #{userId} ")
     List<AuthRole> listByUserId(@Param("userId") String userId);
