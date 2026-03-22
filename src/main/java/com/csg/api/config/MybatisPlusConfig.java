@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @Configuration
 @EnableTransactionManagement
-@MapperScan({"com.csg.api.mapper", "com.csg.system.mapper", "com.csg.auth.mapper", "com.csg.gdsWorkMasterPlan.mapper"})
+@MapperScan({"com.csg.api.mapper", "com.csg.system.mapper", "com.csg.auth.mapper", "com.csg.gds.mapper"})
 public class MybatisPlusConfig {
 
     /**

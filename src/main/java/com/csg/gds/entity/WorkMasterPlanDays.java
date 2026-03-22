@@ -1,4 +1,4 @@
-package com.csg.gdsWorkMasterPlan.entity;
+package com.csg.gds.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -14,8 +14,8 @@ import lombok.Data;
 * @since 2026-03-20
 */
 @Data
-@TableName(value = "V_ICS_WORK_MASTER_PLAN_DAYS", schema = "CSG_GRID")
-public class VIcsWorkMasterPlanDays implements Serializable {
+@TableName(value = "V_ICS_WORK_MASTER_PLAN_DAYS")
+public class WorkMasterPlanDays implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**

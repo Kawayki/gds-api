@@ -16,7 +16,7 @@ import java.net.UnknownHostException;
 @EnableScheduling
 @EnableAsync
 @SpringBootApplication(
-		scanBasePackages = {"com.csg.api", "com.csg.system", "com.csg.auth", "com.csg.gdsWorkMasterPlan"},
+		scanBasePackages = {"com.csg.api", "com.csg.system", "com.csg.auth", "com.csg.gds"},
 		exclude = {org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration.class}
 )
 public class ApiApplication {
