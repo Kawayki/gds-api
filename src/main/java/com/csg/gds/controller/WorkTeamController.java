@@ -1,0 +1,40 @@
+package com.csg.gds.controller;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.csg.api.response.RespData;
+import com.csg.api.support.model.PageData;
+import com.csg.api.support.model.PageParam;
+import com.csg.gds.entity.WorkTeam;
+import com.csg.gds.service.WorkTeamService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+
+/**
+ * @author a
+ */
+@RequestMapping("/workTeam")
+@Api(tags = "WorkTeamController")
+@RestController
+public class WorkTeamController {
+
+    @Resource
+    private WorkTeamService workTeamService;
+
+//    @RequiresPermissions("workTeam:select")
+    @ApiOperation(value = "分页查询")
+    @GetMapping("/selectPage")
+    public RespData<PageData<WorkTeam>> selectPage(PageParam param, String timeRange, String department, String type) {
+        LambdaQueryWrapper<WorkTeam> cnd = new LambdaQueryWrapper<>();
+        //timeRange
+
+        cnd.eq(Strings.isNotEmpty(department), WorkTeam::getDepartment, department);
+        cnd.eq(Strings.isNotEmpty(type), WorkTeam::getType, type);
+        return RespData.success(workTeamService.selectPage(cnd, param));
+    }
+}
