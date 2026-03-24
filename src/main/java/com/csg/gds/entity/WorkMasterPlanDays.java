@@ -7,7 +7,7 @@ import lombok.Data;
 
 /**
 * <p>
-*   
+*   个人饱和度工作看板视图
 * </p>
 *
 * @author zzz
@@ -80,6 +80,12 @@ public class WorkMasterPlanDays implements Serializable {
 
     @TableField("DAY7")
     private Integer day7;
+
+    /**
+    * 类型（预留字段，视图暂无此列）
+    */
+    @TableField(exist = false)
+    private String type;
 
 
 }
