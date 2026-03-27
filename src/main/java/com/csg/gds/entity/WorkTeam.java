@@ -16,6 +16,10 @@ import java.io.Serializable;
 @ApiModel(value = "WorkTeam对象")
 public class WorkTeam implements Serializable {
 
+    @ApiModelProperty("TEAM_ID")
+    @TableField("TEAM_ID")
+    private String teamId;
+
     @ApiModelProperty("M_BUREAU")
     @TableField("M_BUREAU")
     private String mBureau;
@@ -156,27 +160,27 @@ public class WorkTeam implements Serializable {
     @TableField("DAY31")
     private String day31;
 
-    @ApiModelProperty("DEPARTMENT")
-    @TableField("DEPARTMENT")
-    private String department;
-
-    @ApiModelProperty("TYPE")
-    @TableField("TYPE")
-    private String type;
-
-    @ApiModelProperty("COMPLETED")
-    @TableField("COMPLETED")
-    private String completed;
-
-    @ApiModelProperty("PLANNED")
-    @TableField("PLANNED")
-    private String planned;
-
-    @ApiModelProperty("SATURATION")
-    @TableField("SATURATION")
-    private String saturation;
-
-    @ApiModelProperty("IS_ABNORMAL")
-    @TableField("IS_ABNORMAL")
-    private String isAbnormal;
+//    @ApiModelProperty("DEPARTMENT")
+//    @TableField("DEPARTMENT")
+//    private String department;
+//
+//    @ApiModelProperty("TYPE")
+//    @TableField("TYPE")
+//    private String type;
+//
+//    @ApiModelProperty("COMPLETED")
+//    @TableField("COMPLETED")
+//    private String completed;
+//
+//    @ApiModelProperty("PLANNED")
+//    @TableField("PLANNED")
+//    private String planned;
+//
+//    @ApiModelProperty("SATURATION")
+//    @TableField("SATURATION")
+//    private String saturation;
+//
+//    @ApiModelProperty("IS_ABNORMAL")
+//    @TableField("IS_ABNORMAL")
+//    private String isAbnormal;
 }

@@ -5,6 +5,7 @@ import com.csg.api.response.RespData;
 import com.csg.api.support.model.PageData;
 import com.csg.api.support.model.PageParam;
 import com.csg.gds.entity.WorkTeam;
+import com.csg.gds.entity.WorkTeamDetail;
 import com.csg.gds.service.WorkTeamService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @author a
@@ -45,5 +47,13 @@ public class WorkTeamController {
         //cnd.eq(Strings.isNotEmpty(department), WorkTeam::getDepartment, department);
         //cnd.eq(Strings.isNotEmpty(type), WorkTeam::getType, type);
         return RespData.success(workTeamService.selectPage(cnd, param));
+    }
+
+    //@RequiresPermissions("workTeam:detail")
+    @ApiOperation(value = "detail查询")
+    @GetMapping("/detail")
+    public RespData<List<WorkTeamDetail>> detail(String teamId, String date) {
+        //teamId, date
+        return RespData.success(workTeamService.getMapper().detail(teamId, date));
     }
 }
