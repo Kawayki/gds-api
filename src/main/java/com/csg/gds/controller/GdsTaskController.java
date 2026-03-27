@@ -11,7 +11,6 @@ import com.csg.api.response.RespData;
 import com.csg.api.support.model.PageData;
 import com.csg.api.support.model.PageParam;
 import org.springframework.web.bind.annotation.*;
-import javax.servlet.http.HttpServletRequest;
 import com.csg.system.audit.AuditLog;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -53,9 +52,9 @@ public class GdsTaskController extends BaseController<GdsTaskService, GdsTask, I
     @ApiOperation(value = "修改任务")
     @AuditLog(name = "修改任务", operType = OperType.UPDATE)
     @PostMapping(value = "/modify")
-    public RespData<Boolean> modify(@RequestBody Map<String, Object> params,  GdsTask bean, HttpServletRequest request) {
+    public RespData<Boolean> modify(@RequestBody Map<String, Object> params) {
         Integer id = (Integer) params.get("id");
-        return RespData.success(service.modify(id, bean, getParamNameSet(request)));
+        return RespData.success(service.updateByMap(id, params));
     }
 
     @AuditLog(name = "查看全部任务", operType = OperType.SELECT)
