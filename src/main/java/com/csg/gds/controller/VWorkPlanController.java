@@ -6,6 +6,7 @@ import com.csg.gds.service.VWorkPlanService;
 import com.csg.api.support.base.BaseController;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,8 +15,8 @@ import com.csg.api.support.model.PageData;
 import com.csg.api.support.model.PageParam;
 import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 /**
 * <p>
@@ -28,6 +29,9 @@ import java.util.List;
 @RequestMapping("/WorkPlan" )
 @RestController
 public class VWorkPlanController extends BaseController<VWorkPlanService, VWorkPlan, Integer> {
+
+    @Value("${dev.date-offset.enabled:false}")
+    private boolean devDateOffsetEnabled;
 
 
 	@PostMapping(value = "/add")
@@ -68,11 +72,38 @@ public class VWorkPlanController extends BaseController<VWorkPlanService, VWorkP
             @RequestParam String masterName,
             @RequestParam Date startTime,
             @RequestParam Date endTime) {
+        if (devDateOffsetEnabled) {
+            long offsetDays = getDevDateOffsetDays(startTime);
+            if (offsetDays != 0) {
+                startTime = new Date(startTime.getTime() + TimeUnit.DAYS.toMillis(offsetDays));
+                endTime = new Date(endTime.getTime() + TimeUnit.DAYS.toMillis(offsetDays));
+            }
+        }
         LambdaQueryWrapper<VWorkPlan> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(StringUtils.isNotBlank(masterName), VWorkPlan::getWorkMasterUname, masterName);
         wrapper.le(VWorkPlan::getPlanStartTime, endTime);
         wrapper.ge(VWorkPlan::getPlanEndTime, startTime);
         wrapper.orderByDesc(VWorkPlan::getPlanStartTime);
         return RespData.success(service.list(wrapper));
+    }
+
+    /**
+     * 计算开发环境日期偏移天数：数据库最早计划日期 - 前端传入的起始日期（以天为单位）
+     */
+    private long getDevDateOffsetDays(Date startTime) {
+        try {
+            LambdaQueryWrapper<VWorkPlan> anchorWrapper = new LambdaQueryWrapper<>();
+            anchorWrapper.select(VWorkPlan::getPlanStartTime);
+            anchorWrapper.orderByAsc(VWorkPlan::getPlanStartTime);
+            anchorWrapper.last("LIMIT 1");
+            VWorkPlan earliest = service.getOne(anchorWrapper, false);
+            if (earliest == null || earliest.getPlanStartTime() == null) {
+                return 0;
+            }
+            long diffMs = earliest.getPlanStartTime().getTime() - startTime.getTime();
+            return TimeUnit.MILLISECONDS.toDays(diffMs);
+        } catch (Exception e) {
+            return 0;
+        }
     }
 }
