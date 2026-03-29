@@ -3,7 +3,9 @@ package com.csg.gds.entity;
 import com.baomidou.mybatisplus.annotation.*;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -91,5 +93,7 @@ public class GdsTask implements Serializable {
     @TableField(value ="CREATE_BY",fill = FieldFill.INSERT)
     private String createBy;
 
+    @TableField(exist = false)
+    private List<String> targetKeys = new ArrayList<>();
 
 }

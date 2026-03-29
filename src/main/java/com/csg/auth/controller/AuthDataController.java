@@ -54,6 +54,15 @@ public class AuthDataController {
         return RespData.success(authUserService.selectPage(cnd, param));
     }
 
+
+    @ApiOperation(value = "分页查询")
+    @GetMapping("/user/list")
+    public RespData<List<AuthUser>> userList(String orgNo) {
+        QueryWrapper<AuthUser> cnd = new QueryWrapper<>();
+        cnd.like(Strings.isNotBlank(orgNo), "org_no", orgNo);
+        return RespData.success(authUserService.getMapper().getUserList(cnd));
+    }
+
     @RequiresPermissions("system:role:select")
     @ApiOperation(value = "分页查询")
     @GetMapping("/role/selectPage")
