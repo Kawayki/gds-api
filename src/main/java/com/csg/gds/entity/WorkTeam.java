@@ -64,101 +64,101 @@ public class WorkTeam implements Serializable {
     @TableField("DAY7")
     private String day7;
 
-    @ApiModelProperty("DAY8")
-    @TableField("DAY8")
-    private String day8;
-
-    @ApiModelProperty("DAY9")
-    @TableField("DAY9")
-    private String day9;
-
-    @ApiModelProperty("DAY10")
-    @TableField("DAY10")
-    private String day10;
-
-    @ApiModelProperty("DAY11")
-    @TableField("DAY11")
-    private String day11;
-
-    @ApiModelProperty("DAY12")
-    @TableField("DAY12")
-    private String day12;
-
-    @ApiModelProperty("DAY13")
-    @TableField("DAY13")
-    private String day13;
-
-    @ApiModelProperty("DAY14")
-    @TableField("DAY14")
-    private String day14;
-
-    @ApiModelProperty("DAY15")
-    @TableField("DAY15")
-    private String day15;
-
-    @ApiModelProperty("DAY16")
-    @TableField("DAY16")
-    private String day16;
-
-    @ApiModelProperty("DAY17")
-    @TableField("DAY17")
-    private String day17;
-
-    @ApiModelProperty("DAY18")
-    @TableField("DAY18")
-    private String day18;
-
-    @ApiModelProperty("DAY19")
-    @TableField("DAY19")
-    private String day19;
-
-    @ApiModelProperty("DAY20")
-    @TableField("DAY20")
-    private String day20;
-
-    @ApiModelProperty("DAY21")
-    @TableField("DAY21")
-    private String day21;
-
-    @ApiModelProperty("DAY22")
-    @TableField("DAY22")
-    private String day22;
-
-    @ApiModelProperty("DAY23")
-    @TableField("DAY23")
-    private String day23;
-
-    @ApiModelProperty("DAY24")
-    @TableField("DAY24")
-    private String day24;
-
-    @ApiModelProperty("DAY25")
-    @TableField("DAY25")
-    private String day25;
-
-    @ApiModelProperty("DAY26")
-    @TableField("DAY26")
-    private String day26;
-
-    @ApiModelProperty("DAY27")
-    @TableField("DAY27")
-    private String day27;
-
-    @ApiModelProperty("DAY28")
-    @TableField("DAY28")
-    private String day28;
-
-    @ApiModelProperty("DAY29")
-    @TableField("DAY29")
-    private String day29;
-
-    @ApiModelProperty("DAY30")
-    @TableField("DAY30")
-    private String day30;
-
-    @ApiModelProperty("DAY31")
-    @TableField("DAY31")
-    private String day31;
+//    @ApiModelProperty("DAY8")
+//    @TableField("DAY8")
+//    private String day8;
+//
+//    @ApiModelProperty("DAY9")
+//    @TableField("DAY9")
+//    private String day9;
+//
+//    @ApiModelProperty("DAY10")
+//    @TableField("DAY10")
+//    private String day10;
+//
+//    @ApiModelProperty("DAY11")
+//    @TableField("DAY11")
+//    private String day11;
+//
+//    @ApiModelProperty("DAY12")
+//    @TableField("DAY12")
+//    private String day12;
+//
+//    @ApiModelProperty("DAY13")
+//    @TableField("DAY13")
+//    private String day13;
+//
+//    @ApiModelProperty("DAY14")
+//    @TableField("DAY14")
+//    private String day14;
+//
+//    @ApiModelProperty("DAY15")
+//    @TableField("DAY15")
+//    private String day15;
+//
+//    @ApiModelProperty("DAY16")
+//    @TableField("DAY16")
+//    private String day16;
+//
+//    @ApiModelProperty("DAY17")
+//    @TableField("DAY17")
+//    private String day17;
+//
+//    @ApiModelProperty("DAY18")
+//    @TableField("DAY18")
+//    private String day18;
+//
+//    @ApiModelProperty("DAY19")
+//    @TableField("DAY19")
+//    private String day19;
+//
+//    @ApiModelProperty("DAY20")
+//    @TableField("DAY20")
+//    private String day20;
+//
+//    @ApiModelProperty("DAY21")
+//    @TableField("DAY21")
+//    private String day21;
+//
+//    @ApiModelProperty("DAY22")
+//    @TableField("DAY22")
+//    private String day22;
+//
+//    @ApiModelProperty("DAY23")
+//    @TableField("DAY23")
+//    private String day23;
+//
+//    @ApiModelProperty("DAY24")
+//    @TableField("DAY24")
+//    private String day24;
+//
+//    @ApiModelProperty("DAY25")
+//    @TableField("DAY25")
+//    private String day25;
+//
+//    @ApiModelProperty("DAY26")
+//    @TableField("DAY26")
+//    private String day26;
+//
+//    @ApiModelProperty("DAY27")
+//    @TableField("DAY27")
+//    private String day27;
+//
+//    @ApiModelProperty("DAY28")
+//    @TableField("DAY28")
+//    private String day28;
+//
+//    @ApiModelProperty("DAY29")
+//    @TableField("DAY29")
+//    private String day29;
+//
+//    @ApiModelProperty("DAY30")
+//    @TableField("DAY30")
+//    private String day30;
+//
+//    @ApiModelProperty("DAY31")
+//    @TableField("DAY31")
+//    private String day31;
 
 //    @ApiModelProperty("DEPARTMENT")
 //    @TableField("DEPARTMENT")
@@ -167,20 +167,20 @@ public class WorkTeam implements Serializable {
 //    @ApiModelProperty("TYPE")
 //    @TableField("TYPE")
 //    private String type;
-//
-//    @ApiModelProperty("COMPLETED")
-//    @TableField("COMPLETED")
-//    private String completed;
-//
-//    @ApiModelProperty("PLANNED")
-//    @TableField("PLANNED")
-//    private String planned;
-//
-//    @ApiModelProperty("SATURATION")
-//    @TableField("SATURATION")
-//    private String saturation;
-//
-//    @ApiModelProperty("IS_ABNORMAL")
-//    @TableField("IS_ABNORMAL")
-//    private String isAbnormal;
+
+    @ApiModelProperty("COMPLETED")
+    @TableField("COMPLETED")
+    private String completed;
+
+    @ApiModelProperty("PLANNED")
+    @TableField("PLANNED")
+    private String planned;
+
+    @ApiModelProperty("SATURATION")
+    @TableField("SATURATION")
+    private String saturation;
+
+    @ApiModelProperty("IS_ABNORMAL")
+    @TableField("IS_ABNORMAL")
+    private String isAbnormal;
 }
