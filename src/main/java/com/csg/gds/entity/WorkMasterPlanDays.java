@@ -87,5 +87,66 @@ public class WorkMasterPlanDays implements Serializable {
     @TableField(exist = false)
     private String type;
 
+    // ==================== 饱和度相关字段（非数据库字段） ====================
+
+    /**
+    * 第1天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation1;
+
+    /**
+    * 第2天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation2;
+
+    /**
+    * 第3天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation3;
+
+    /**
+    * 第4天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation4;
+
+    /**
+    * 第5天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation5;
+
+    /**
+    * 第6天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation6;
+
+    /**
+    * 第7天饱和度
+    */
+    @TableField(exist = false)
+    private Double saturation7;
+
+    /**
+    * 七日日均饱和度
+    */
+    @TableField(exist = false)
+    private Double dailyAvgSaturation;
+
+    /**
+    * 连续作业天数
+    */
+    @TableField(exist = false)
+    private Integer continuousDays;
+
+    /**
+    * 评价结论（qualified:合格, unqualified:不合格）
+    */
+    @TableField(exist = false)
+    private String evaluation;
 
 }
