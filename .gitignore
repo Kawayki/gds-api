@@ -3,3 +3,6 @@
 /.idea/
 /.mvn/
 /.vscode/
+/.codebuddy/
+/*.docx
+/*.xlsx
